@@ -37,7 +37,7 @@ const {
         {
           title && (
             <h1
-              class="text-5xl md:text-5xl font-bold leading-tighter tracking-tighter mb-4 font-heading dark:text-gray-200 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+              class="text-5xl md:text-5xl font-bold leading-tighter tracking-tighter mb-4 font-heading dark:text-gray-200 intersect-once intersect-no-queue motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 motion-safe:md:intersect:[animation-delay:0ms] intersect-quarter"
               set:html={title}
             />
           )
@@ -46,7 +46,7 @@ const {
           {
             subtitle && (
               <p
-                class="text-xl mb-1 dark:text-slate-300 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+                class="text-xl mb-1 dark:text-slate-300 intersect-once intersect-no-queue motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 motion-safe:md:intersect:[animation-delay:200ms] intersect-quarter"
                 set:html={subtitle}
               />
             )
