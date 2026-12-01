@@ -56,10 +56,16 @@ export default defineConfig({
 				],
 			},
 			{
-				label: 'Creative Translation System',
+				label: 'Ingredientes Creativos',
 				link: '/ingredientes-creativos/',
 				icon: 'pencil',
-				items: [{ autogenerate: { directory: 'ingredientes-creativos' } }],
+				items: [
+					auto('Parte I', 'ingredientes-creativos/parte-i'),
+					auto('Parte II', 'ingredientes-creativos/parte-ii'),
+					auto('Parte III', 'ingredientes-creativos/parte-iii'),
+					auto('Parte IV', 'ingredientes-creativos/parte-iv'),
+					auto('Parte V', 'ingredientes-creativos/parte-v'),
+				],
 			},
 			],
 			{
