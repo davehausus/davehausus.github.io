@@ -49,6 +49,14 @@ export default defineConfig({
                   { autogenerate: { directory: 'people' } }
                 ],
               },
+                            {
+                label: 'V. Motion',
+                link: '/uses/',
+                icon: 'notes',
+                items: [
+                  { autogenerate: { directory: 'uses' } }
+                ],
+              },
             ]),
           ],
       }),

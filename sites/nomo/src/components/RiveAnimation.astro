@@ -1,0 +1,74 @@
+---
+interface Props {
+  src: string; // path inside public/, e.g. "rive/hero.riv"
+  artboard?: string;
+  stateMachine?: string;
+  label?: string;
+}
+const { src, artboard, stateMachine, label = "Animation" } = Astro.props;
+const url = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${src.replace(/^\//, "")}`;
+---
+
+<rive-player
+  data-src={url}
+  data-artboard={artboard}
+  data-state-machine={stateMachine}
+>
+  <canvas role="img" aria-label={label}></canvas>
+</rive-player>
+
+<style>
+  rive-player {
+    display: block;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    margin-inline: auto;
+  }
+</style>
+
+<script>
+  import { Rive, Layout, Fit, Alignment } from "@rive-app/webgl2";
+
+  class RivePlayer extends HTMLElement {
+    rive?: Rive;
+    observer?: ResizeObserver;
+
+    connectedCallback() {
+      const canvas = this.querySelector("canvas")!;
+      const { src, artboard, stateMachine } = this.dataset;
+
+      this.rive = new Rive({
+        src: src!,
+        canvas,
+        artboard,
+        stateMachines: stateMachine,
+        autoplay: !matchMedia("(prefers-reduced-motion: reduce)").matches,
+        useOffscreenRenderer: true, // shares one WebGL context across players
+        layout: new Layout({ fit: Fit.Contain, alignment: Alignment.Center }),
+        onLoad: () => {
+          const { minX, minY, maxX, maxY } = this.rive!.bounds;
+          const width = maxX - minX;
+          const height = maxY - minY;
+
+          // Native artboard size, shrinking proportionally on narrow screens
+          canvas.style.maxWidth = `${width}px`;
+          canvas.style.aspectRatio = `${width} / ${height}`;
+
+          this.observer = new ResizeObserver(() =>
+            this.rive?.resizeDrawingSurfaceToCanvas(),
+          );
+          this.observer.observe(canvas);
+        },
+      });
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+      this.rive?.cleanup();
+    }
+  }
+
+  customElements.define("rive-player", RivePlayer);
+</script>
