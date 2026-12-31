@@ -51,10 +51,10 @@ export default defineConfig({
               },
                             {
                 label: 'V. Motion',
-                link: '/uses/',
+                link: '/motion/',
                 icon: 'notes',
                 items: [
-                  { autogenerate: { directory: 'uses' } }
+                  { autogenerate: { directory: 'motion' } }
                 ],
               },
             ]),
